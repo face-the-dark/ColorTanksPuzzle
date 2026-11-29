@@ -10,8 +10,9 @@ namespace _Game.Code.PersistenceProgress
     {
         private readonly IPlayerRepository _playerRepository;
 
+        private readonly PlayerData _previousPlayerData;
+        
         private PlayerData _currentPlayerData;
-        private PlayerData _previousPlayerData;
 
         [Inject]
         public PlayerDataService(IPlayerRepository playerRepository)
@@ -20,7 +21,10 @@ namespace _Game.Code.PersistenceProgress
 
             _previousPlayerData = playerRepository.LoadPlayerData();
             _currentPlayerData = _previousPlayerData.Clone();
-        } 
+        }
+
+        public event Action<int> MoneyChanged;
+        public event Action<Bonus, int> BonusCountChanged;
 
         public void Initialize()
         {
@@ -31,14 +35,14 @@ namespace _Game.Code.PersistenceProgress
                 BonusCount bonusCount = GetBonusCount(bonus);
                 
                 if (bonusCount == null)
-                    _currentPlayerData.BonusesCounts.Add(new BonusCount(bonus, 0));
-                
+                {
+                    bonusCount = new BonusCount(bonus, 0);
+                    _currentPlayerData.BonusesCounts.Add(bonusCount);
+                }
+
                 BonusCountChanged?.Invoke(bonus, bonusCount.Value);
             }
         }
-        
-        public event Action<int> MoneyChanged;
-        public event Action<Bonus, int> BonusCountChanged;
 
         public void IncreaseMoney(int amount)
         {

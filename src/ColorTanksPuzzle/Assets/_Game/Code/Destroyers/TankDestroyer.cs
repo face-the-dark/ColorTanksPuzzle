@@ -17,7 +17,10 @@ namespace _Game.Code.Destroyers
         public TankDestroyer(TankSpawner tankSpawner)
         {
             _tankSpawner = tankSpawner ?? throw new ArgumentNullException(nameof(tankSpawner));
+        }
 
+        public void Initialize()
+        {
             _tankSpawner.TanksSpawned += OnTankSpawned;
         }
 

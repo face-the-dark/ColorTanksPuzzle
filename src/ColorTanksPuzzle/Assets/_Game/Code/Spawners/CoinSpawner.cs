@@ -21,7 +21,7 @@ namespace _Game.Code.Spawners
         public void Spawn(Vector3 position)
         {
             Coin coin = _gameFactory.CreateCoin(position);
-            coin.Initialize(_coinUiTarget);
+            coin.StartFly(_coinUiTarget);
         }
     }
 }

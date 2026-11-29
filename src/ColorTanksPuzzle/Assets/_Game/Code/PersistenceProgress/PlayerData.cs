@@ -8,6 +8,10 @@ namespace _Game.Code.PersistenceProgress
     [Serializable]
     public class PlayerData
     {
+        public int Money;
+        public List<BonusCount> BonusesCounts;
+        public List<PassedLevel> PassedLevels;
+        
         public PlayerData()
         {
             Money = 0;
@@ -29,10 +33,6 @@ namespace _Game.Code.PersistenceProgress
             BonusesCounts = bonusesCounts;
             PassedLevels = passedLevels;
         }
-
-        public int Money;
-        public List<BonusCount> BonusesCounts;
-        public List<PassedLevel> PassedLevels;
 
         public PlayerData Clone()
         {

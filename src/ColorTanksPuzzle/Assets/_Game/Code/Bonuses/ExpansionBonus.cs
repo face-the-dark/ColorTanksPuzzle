@@ -7,6 +7,8 @@ namespace _Game.Code.Bonuses
 {
     public class ExpansionBonus : IBonus
     {
+        private const int MaxCellsCount = 10;
+        
         private readonly WaitingAreaCellSpawner _waitingAreaCellSpawner;
         private readonly TankDispatcher _tankDispatcher;
 
@@ -22,7 +24,7 @@ namespace _Game.Code.Bonuses
         public event Action<IBonus> Activated;
         
         public Bonus Bonus => Bonus.Expansion;
-        public bool CanActivate => true;
+        public bool CanActivate => _tankDispatcher.CurrentTanksCountOnSpline < MaxCellsCount;
 
         public void Activate()
         {

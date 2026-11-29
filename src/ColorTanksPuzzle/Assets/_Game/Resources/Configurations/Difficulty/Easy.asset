@@ -15,7 +15,7 @@ MonoBehaviour:
   _difficultyMode: 0
   _hpConfigurations:
   - _hpValue: 10
-    _hpWeight: 45
+    _hpWeight: 40
   - _hpValue: 20
     _hpWeight: 35
   - _hpValue: 30
@@ -23,7 +23,7 @@ MonoBehaviour:
   - _hpValue: 40
     _hpWeight: 5
   - _hpValue: 50
-    _hpWeight: 0
+    _hpWeight: 5
   _depthConfigurations:
   - _depthValue: 0
     _depthWeight: 70

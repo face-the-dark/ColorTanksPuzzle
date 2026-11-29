@@ -4,6 +4,7 @@ using _Game.Code.Coins;
 using _Game.Code.ConfigurationProvider;
 using _Game.Code.Configurations;
 using _Game.Code.Destroyers;
+using _Game.Code.Generators.Pixels;
 using _Game.Code.Generators.Tanks;
 using _Game.Code.Players;
 using _Game.Code.Spawners;
@@ -35,12 +36,12 @@ namespace _Game.Code.Infrastructure.LifetimeScopes
         [SerializeField] private SpawnLines _spawnLines;
         [SerializeField] private ZoomPoints _zoomPoints;
         [SerializeField] private Transform _pixelArtContainer;
-        [SerializeField] private RectTransform _coinUITarget;
 
         [Header("UI")]
         [SerializeField] private CoinsView _coinsView;
         [SerializeField] private LevelLabel _levelLabel;
         [SerializeField] private SplineTanksCountView _splineTanksCountView;
+        [SerializeField] private RectTransform _coinUITarget;
 
         [Header("UI Buttons")]
         [SerializeField] private ExpansionBonusButton _expansionBonusButton;
@@ -72,7 +73,7 @@ namespace _Game.Code.Infrastructure.LifetimeScopes
             RegisterInfrastructure(builder);
             RegisterConfigurationProviders(builder);
             RegisterInput(builder);
-            RegisterTankGenerators(builder);
+            RegisterGenerators(builder);
             RegisterSpawners(builder);
             RegisterDestroyers(builder);
             RegisterWaitingArea(builder);
@@ -149,8 +150,9 @@ namespace _Game.Code.Infrastructure.LifetimeScopes
             builder.Register<Selector>(Lifetime.Singleton);
         }
 
-        private void RegisterTankGenerators(IContainerBuilder builder)
+        private void RegisterGenerators(IContainerBuilder builder)
         {
+            builder.Register<PixelDataGenerator>(Lifetime.Singleton);
             builder.Register<TankHpGenerator>(Lifetime.Singleton);
             builder.Register<TankOrderGenerator>(Lifetime.Singleton);
             builder.Register<TankLaneDistributor>(Lifetime.Singleton);

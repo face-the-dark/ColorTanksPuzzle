@@ -28,7 +28,7 @@ namespace _Game.Code.Bonuses
 
         public Bonus Bonus => Bonus.SwitchTanks;
 
-        public bool CanActivate => _isActivated == false;
+        public bool CanActivate => _isActivated == false && _isBlocked == false;
 
         public void Activate()
         {

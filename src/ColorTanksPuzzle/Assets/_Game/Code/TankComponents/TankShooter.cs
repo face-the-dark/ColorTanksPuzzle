@@ -71,7 +71,7 @@ namespace _Game.Code.TankComponents
 
                 if (pixelHits.Count > 0)
                 {
-                    Pixel firstPixel = pixelHits.FindAll(pixel => pixel.IsWillBeDestroyed == false).FirstOrDefault();
+                    Pixel firstPixel = pixelHits.FindAll(pixel => pixel.DestructionBullet is null).FirstOrDefault();
 
                     if (firstPixel && CanDestroyPixel(firstPixel) && _blockedPixels.Contains(firstPixel) == false)
                     {
@@ -83,7 +83,7 @@ namespace _Game.Code.TankComponents
                         _currentPixel = firstPixel;
                         firstPixel.MarkForDestruction(bullet);
 
-                        _blockedPixels.AddRange(pixelHits.FindAll(pixel => pixel.IsWillBeDestroyed == false));
+                        _blockedPixels.AddRange(pixelHits.FindAll(pixel => pixel.DestructionBullet is null));
 
                         Shot?.Invoke();
                     }
@@ -124,7 +124,6 @@ namespace _Game.Code.TankComponents
             return pixel
                    && pixel.Color == _color
                    && pixel.Equals(_currentPixel) == false
-                   && pixel.IsWillBeDestroyed == false
                    && pixel.DestructionBullet is null;
         }
 

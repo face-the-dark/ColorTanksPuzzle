@@ -6,7 +6,7 @@ namespace _Game.Code.Configurations
     public class TankConfiguration : ScriptableObject
     {
         [SerializeField] private LayerMask _tankLayer;
-        [SerializeField] private float _tankSpeed = 5f;
+        [SerializeField] private float _tankSpeed = 20f;
         [SerializeField] float _speedModifier = 2f;
         
         public LayerMask TankLayer => _tankLayer;

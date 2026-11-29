@@ -20,20 +20,21 @@ namespace _Game.Code.Infrastructure
         public event Action GameLost;
 
         [Inject]
-        public GameOver
-        (
+        public GameOver(
             PixelDestroyer pixelDestroyer,
             WaitingArea waitingArea,
             IPlayerDataService playerDataService,
-            LevelConfigurationProvider levelConfigurationProvider
-        )
+            LevelConfigurationProvider levelConfigurationProvider)
         {
             _pixelDestroyer = pixelDestroyer ?? throw new ArgumentNullException(nameof(pixelDestroyer));
             _waitingArea = waitingArea ?? throw new ArgumentNullException(nameof(waitingArea));
             _playerDataService = playerDataService ?? throw new ArgumentNullException(nameof(playerDataService));
-            _levelConfigurationProvider = levelConfigurationProvider 
-                                          ?? throw new ArgumentNullException(nameof(levelConfigurationProvider));
+            _levelConfigurationProvider = levelConfigurationProvider ??
+                                          throw new ArgumentNullException(nameof(levelConfigurationProvider));
+        }
 
+        public void Initialize()
+        {
             _pixelDestroyer.AllPixelsDestroyed += Win;
             _waitingArea.Overflowed += Lose;
         }
@@ -49,8 +50,9 @@ namespace _Game.Code.Infrastructure
             LevelConfiguration levelConfiguration = _levelConfigurationProvider.LevelConfiguration;
             int levelId = levelConfiguration.Id;
             DifficultyMode difficulty = levelConfiguration.DifficultyMode;
-            _playerDataService.IncreaseMoney(levelConfiguration.RewardCoins);
-            
+            int rewardCoins = levelConfiguration.RewardCoins;
+
+            _playerDataService.IncreaseMoney(rewardCoins);
             _playerDataService.MarkLevelPassed(levelId, difficulty);
 
             GameWon?.Invoke();

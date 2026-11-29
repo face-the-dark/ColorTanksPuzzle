@@ -14,7 +14,7 @@ namespace _Game.Code.Generators.Data
         public Color Color { get; }
         public int Hp { get; }
         public int Depth { get; }
-        public int LaneIndex { get; set; }
+        public int LineIndex { get; set; }
         
         
     }

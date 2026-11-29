@@ -1,7 +1,8 @@
-﻿using _Game.Code.Bullets;
-using _Game.Code.Generators.Data;
+﻿using System;
+using _Game.Code.Bullets;
 using _Game.Code.Spawners;
 using UnityEngine;
+using VContainer;
 
 namespace _Game.Code.Pixels
 {
@@ -9,42 +10,54 @@ namespace _Game.Code.Pixels
     public class Pixel : MonoBehaviour
     {
         [SerializeField] private Renderer _renderer;
-        
-        private PixelAnimator _pixelAnimator;
-        
-        private Color _color;
+
+        private PixelAnimator _animator;
         private CoinSpawner _coinSpawner;
-        
-        private bool _isWillBeDestroyed;
+
+        private Color _color;
         private Bullet _destructionBullet;
 
-        public Renderer Renderer => _renderer;
         public Color Color => _color;
-        public bool IsWillBeDestroyed => _isWillBeDestroyed;
         public Bullet DestructionBullet => _destructionBullet;
 
-        public void Initialize(PixelData pixelData, CoinSpawner coinSpawner)
+        [Inject]
+        public void Construct(CoinSpawner coinSpawner)
         {
-            _color = pixelData.Color;
-            _coinSpawner = coinSpawner;
+            _coinSpawner = coinSpawner ?? throw new ArgumentNullException(nameof(coinSpawner));
+        }
+
+        public void Initialize(Color color)
+        {
+            _color = color;
+            
+            ApplyColor(color);
         }
 
         private void Awake()
         {
-            _pixelAnimator = GetComponent<PixelAnimator>();
+            _animator = GetComponent<PixelAnimator>();
         }
 
         public void MarkForDestruction(Bullet bullet)
         {
-            _isWillBeDestroyed = true;
-            _destructionBullet = bullet;
+            _destructionBullet = bullet ?? throw new InvalidOperationException(nameof(bullet));
         }
 
         public void Die()
         {
             _coinSpawner.Spawn(transform.position);
-            
-            _pixelAnimator.Die();
+
+            _animator.Die();
+        }
+        
+        private void ApplyColor(Color color)
+        {
+            Material newMaterial = new Material(_renderer.sharedMaterial)
+            {
+                color = color
+            };
+
+            _renderer.sharedMaterial = newMaterial;
         }
     }
 }

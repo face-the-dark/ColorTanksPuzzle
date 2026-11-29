@@ -67,17 +67,18 @@ namespace _Game.Code.Generators.Tanks
             foreach (HpConfiguration hpConfiguration in hpConfigurations)
                 AddHpOption(hpConfiguration.HpValue, hpConfiguration.HpWeight, remainingPixels, possibleHp, weights);
 
-            return SelectWeightedValue(possibleHp, weights);
+            if (possibleHp.Count > 0 && weights.Count > 0)
+                return SelectWeightedValue(possibleHp, weights);
+            
+            return remainingPixels;
         }
 
-        private void AddHpOption
-        (
+        private void AddHpOption(
             int hp,
             int weight,
             int remainingPixels,
             List<int> possibleHp,
-            List<int> weights
-        )
+            List<int> weights)
         {
             if (remainingPixels <= 0)
                 throw new ArgumentOutOfRangeException(nameof(remainingPixels));

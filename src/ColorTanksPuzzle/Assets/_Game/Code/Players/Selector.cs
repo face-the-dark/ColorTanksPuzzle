@@ -13,18 +13,20 @@ namespace _Game.Code.Players
         private readonly InputReader _inputReader;
         private readonly TankConfigurationProvider _tankConfigurationProvider;
 
-        public event Action<Tank> TankSelected;
-        public event Action<Pixel> PixelSelected;
-
         [Inject]
         public Selector(Camera camera, InputReader inputReader, TankConfigurationProvider tankConfigurationProvider)
         {
             _camera = camera ?? throw new ArgumentNullException(nameof(camera));
             _inputReader = inputReader ?? throw new ArgumentNullException(nameof(inputReader));
-
             _tankConfigurationProvider =
                 tankConfigurationProvider ?? throw new ArgumentNullException(nameof(tankConfigurationProvider));
+        }
 
+        public event Action<Tank> TankSelected;
+        public event Action<Pixel> PixelSelected;
+
+        public void Initialize()
+        {
             _inputReader.Clicked += TrySelect;
         }
 

@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using _Game.Code.Bonuses;
 using _Game.Code.Bullets;
 using _Game.Code.Coins;
 using _Game.Code.ColorRocketComponents;

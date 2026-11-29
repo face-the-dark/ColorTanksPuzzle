@@ -14,20 +14,16 @@ namespace _Game.Code.Bonuses
         private readonly IPlayerDataService _playerDataService;
 
         private readonly Dictionary<Bonus, IBonus> _bonuses;
-        
+
         private PlayerData _playerData;
         private bool _isAllBonusesBlocked;
 
-        public event Action<Bonus> BonusCountNotEnough;
-
         [Inject]
-        public BonusActivator
-        (
+        public BonusActivator(
             InputReader inputReader,
             TankDispatcher tankDispatcher,
             IPlayerDataService playerDataService,
-            IReadOnlyList<IBonus> bonuses
-        )
+            IReadOnlyList<IBonus> bonuses)
         {
             _inputReader = inputReader ?? throw new ArgumentNullException(nameof(inputReader));
             _tankDispatcher = tankDispatcher ?? throw new ArgumentNullException(nameof(tankDispatcher));
@@ -37,12 +33,17 @@ namespace _Game.Code.Bonuses
                 throw new ArgumentNullException(nameof(bonuses));
 
             _bonuses = bonuses.ToDictionary(k => k.Bonus, bonus => bonus);
-            
+        }
+
+        public void Initialize()
+        {
             _inputReader.ExpansionBonusUsed += ActivateBonus;
             _inputReader.SwitchTanksBonusUsed += ActivateBonus;
             _inputReader.SacrificeBonusUsed += ActivateBonus;
             _inputReader.ColorRocketBonusUsed += ActivateBonus;
         }
+
+        public event Action<Bonus> BonusCountNotEnough;
 
         public void Dispose()
         {
@@ -68,7 +69,7 @@ namespace _Game.Code.Bonuses
                 if (activeBonus.CanActivate)
                 {
                     _playerDataService.DecreaseBonusCount(bonus, 1);
-                
+
                     activeBonus.Activated += OnActivatedBonus;
 
                     _tankDispatcher.Block();

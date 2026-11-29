@@ -4,7 +4,6 @@ using _Game.Code.ConfigurationProvider;
 using _Game.Code.Spawners.Lines;
 using _Game.Code.TankComponents;
 using _Game.Code.WaitingAreaComponents;
-using UnityEngine;
 using VContainer;
 
 namespace _Game.Code.Players
@@ -15,32 +14,37 @@ namespace _Game.Code.Players
         private readonly Selector _selector;
         private readonly WaitingArea _waitingArea;
         private readonly SpawnLines _spawnLines;
+        
         private readonly List<Tank> _tanksOnSpline = new();
-
+        
         private int _maxTanksCountOnSpline;
-        private Coroutine _unfreezeTanksCoroutine;
-
         private bool _isBlocked;
 
-        public event Action<string> TanksCountChanged;
-
         [Inject]
-        public TankDispatcher
-        (
+        public TankDispatcher(
             LevelConfigurationProvider levelConfigurationProvider,
             Selector selector,
             WaitingArea waitingArea,
-            SpawnLines spawnLines
-        )
+            SpawnLines spawnLines)
         {
             _levelConfigurationProvider = levelConfigurationProvider ??
                                           throw new ArgumentNullException(nameof(levelConfigurationProvider));
-
             _selector = selector ?? throw new ArgumentNullException(nameof(selector));
             _waitingArea = waitingArea ?? throw new ArgumentNullException(nameof(waitingArea));
             _spawnLines = spawnLines ?? throw new ArgumentNullException(nameof(spawnLines));
+        }
 
+        public event Action<string> TanksCountChanged;
+        
+        public int CurrentTanksCountOnSpline => _tanksOnSpline.Count;
+
+        public void Initialize()
+        {
             _selector.TankSelected += Dispatch;
+            
+            _maxTanksCountOnSpline = _levelConfigurationProvider.GetDifficultyConfiguration().StartMaxTanksCount;
+
+            TanksCountChanged?.Invoke($"{_tanksOnSpline.Count}/{_maxTanksCountOnSpline}");
         }
 
         public void Dispose()
@@ -60,13 +64,6 @@ namespace _Game.Code.Players
 
         public void Unblock() =>
             _isBlocked = false;
-
-        public void Initialize()
-        {
-            _maxTanksCountOnSpline = _levelConfigurationProvider.GetDifficultyConfiguration().StartMaxTanksCount;
-
-            TanksCountChanged?.Invoke($"{_tanksOnSpline.Count}/{_maxTanksCountOnSpline}");
-        }
 
         private void Dispatch(Tank tank)
         {
