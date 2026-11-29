@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using _Game.Code.Spawners;
-using _Game.Code.Tanks;
+using _Game.Code.TankComponents;
 using UnityEngine;
 using VContainer;
 
@@ -18,7 +17,10 @@ namespace _Game.Code.Destroyers
         public TankDestroyer(TankSpawner tankSpawner)
         {
             _tankSpawner = tankSpawner ?? throw new ArgumentNullException(nameof(tankSpawner));
+        }
 
+        public void Initialize()
+        {
             _tankSpawner.TanksSpawned += OnTankSpawned;
         }
 
@@ -29,16 +31,19 @@ namespace _Game.Code.Destroyers
 
         public void Destroy(Tank tank)
         {
+            tank.Died -= Destroy;
+            
             _tanks.Remove(tank);
             
             tank.Unblock();
-            tank.RemoveFromWaitingAreaOrLane();
             tank.Die();
         }
         
         public void DestroyAllByColor(Color color)
         {
-            _tanks.FindAll(x => x.Color == color && x.IsMoving == false).ForEach(Destroy);
+            _tanks
+                .FindAll(x => x.Color == color && x.IsMoving == false)
+                .ForEach(Destroy);
         }
         
         private void OnTankSpawned(List<Tank> tanks)
@@ -46,14 +51,7 @@ namespace _Game.Code.Destroyers
             _tanks = tanks;
 
             foreach (Tank tank in tanks) 
-                tank.Died += OnDied;
-        }
-
-        private void OnDied(Tank tank)
-        {
-            tank.Died -= OnDied;
-            
-            Destroy(tank);
+                tank.Died += Destroy;
         }
     }
 }

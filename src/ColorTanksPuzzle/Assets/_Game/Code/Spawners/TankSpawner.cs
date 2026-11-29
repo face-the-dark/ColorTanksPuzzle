@@ -1,101 +1,60 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using _Game.Code.Destroyers;
 using _Game.Code.Generators.Data;
-using _Game.Code.Generators.Tanks;
-using _Game.Code.Infrastructure.Assets;
-using _Game.Code.Providers;
-using _Game.Code.Tanks;
-using _Game.Code.WaitingAreaComponents;
-using SplineMesh;
-using UnityEngine;
+using _Game.Code.Infrastructure;
+using _Game.Code.Spawners.Lines;
+using _Game.Code.TankComponents;
 using VContainer;
-using Object = UnityEngine.Object;
 
 namespace _Game.Code.Spawners
 {
-    public class TankSpawner : IDisposable
+    public class TankSpawner
     {
-        private readonly Spline _spline;
-        private readonly IReadOnlyList<SpawningLane> _spawningLanes;
+        private readonly SpawnLines _spawnLines;
+        private readonly IGameFactory _gameFactory;
+        
         private readonly List<Tank> _spawnedTanks = new();
-        private readonly TanksDataGenerator _tanksDataGenerator;
-        private readonly WaitingArea _waitingArea;
-        private readonly PixelDestroyer _pixelDestroyer;
-        private readonly TankConfigurationProvider _tankConfigurationProvider;
-        private readonly Reload _reload;
-        private readonly Tank _tankPrefab;
+
+        [Inject]
+        public TankSpawner(SpawnLines spawnLines, IGameFactory gameFactory)
+        {
+            _spawnLines = spawnLines ?? throw new ArgumentNullException(nameof(spawnLines));
+            _gameFactory = gameFactory ?? throw new ArgumentNullException(nameof(gameFactory));
+        }
 
         public event Action<List<Tank>> TanksSpawned;
 
-        [Inject]
-        public TankSpawner
-        (
-            Spline spline,
-            SpawningLanesContainer spawningLanesContainer,
-            TanksDataGenerator tanksDataGenerator,
-            WaitingArea waitingArea,
-            AssetLoadService assetLoadService,
-            PixelDestroyer pixelDestroyer,
-            TankConfigurationProvider tankConfigurationProvider,
-            Reload reload
-        )
+        public void Spawn(List<TankData> tanksData)
         {
-            _spline = spline;
-            _spawningLanes = spawningLanesContainer.SpawningLanes;
-            _tanksDataGenerator = tanksDataGenerator;
-            _waitingArea = waitingArea;
-            _pixelDestroyer = pixelDestroyer;
-            _tankConfigurationProvider = tankConfigurationProvider;
-            _reload = reload;
+            IReadOnlyList<SpawnLine> spawnLines = _spawnLines.Lines;
 
-            _tankPrefab = assetLoadService.LoadTank();
-
-            _tanksDataGenerator.DataGenerated += OnDataGenerated;
-        }
-
-        public void Dispose() =>
-            _tanksDataGenerator.DataGenerated -= OnDataGenerated;
-
-        private void OnDataGenerated(List<TankData> tanksData) =>
-            SpawnTanks(tanksData);
-
-        private void SpawnTanks(List<TankData> tanksData)
-        {
-            for (int i = 0; i < _spawningLanes.Count; i++)
+            for (int i = 0; i < spawnLines.Count; i++)
             {
-                IEnumerable<TankData> tankDatas = tanksData
-                    .Where(x => x.LaneIndex == i);
+                int laneIndex = i;
+                IEnumerable<TankData> tanksDataByLineIndex = tanksData.Where(x => x.LineIndex == laneIndex);
 
-                foreach (TankData tankData in tankDatas)
+                foreach (TankData tankData in tanksDataByLineIndex)
                 {
-                    SpawningLane lane = _spawningLanes[i];
+                    SpawnLine spawnLine = spawnLines[i];
 
-                    Spawn(tankData, lane);
+                    Spawn(tankData, spawnLine);
                 }
             }
 
             TanksSpawned?.Invoke(_spawnedTanks);
 
-            foreach (SpawningLane spawningLane in _spawningLanes)
-                spawningLane.UnblockFirstTank();
+            foreach (SpawnLine spawnLine in spawnLines)
+                spawnLine.UnblockFirstTank();
         }
 
-        private void Spawn(TankData tankData, SpawningLane lane)
+        private void Spawn(TankData tankData, SpawnLine spawnLine)
         {
-            Tank tank = Object.Instantiate
-            (
-                _tankPrefab,
-                Vector3.zero,
-                Quaternion.identity,
-                lane.transform
-            );
+            Tank tank = _gameFactory.CreateTank(spawnLine.transform);
+            tank.Initialize(tankData);
 
-            lane.Add(tank);
+            spawnLine.Add(tank);
             _spawnedTanks.Add(tank);
-
-            tank.Initialize(_spline, tankData, _waitingArea, lane, _pixelDestroyer, _tankConfigurationProvider, _reload);
         }
     }
 }

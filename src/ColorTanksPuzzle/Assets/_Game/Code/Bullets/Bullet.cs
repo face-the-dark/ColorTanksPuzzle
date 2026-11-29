@@ -1,8 +1,10 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using _Game.Code.Destroyers;
 using _Game.Code.Extensions;
 using _Game.Code.Pixels;
 using UnityEngine;
+using VContainer;
 
 namespace _Game.Code.Bullets
 {
@@ -18,13 +20,12 @@ namespace _Game.Code.Bullets
         private Coroutine _flyCoroutine;
         private bool _isFlying;
 
+        [Inject]
         public void Construct(PixelDestroyer pixelDestroyer) =>
-            _pixelDestroyer = pixelDestroyer;
+            _pixelDestroyer = pixelDestroyer ?? throw new ArgumentNullException(nameof(pixelDestroyer));
 
-        private void Awake()
-        {
+        private void Awake() => 
             _bulletDyer = GetComponent<BulletDyer>();
-        }
 
         private void OnCollisionEnter(Collision collision)
         {

@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using _Game.Code.ConfigurationProvider;
 using _Game.Code.Configurations.Difficulty;
 using _Game.Code.Generators.Data;
-using _Game.Code.Providers;
 using _Game.Code.Utilities;
 using VContainer;
 
@@ -59,27 +59,23 @@ namespace _Game.Code.Generators.Tanks
 
             foreach (DepthConfiguration depthConfiguration in depthConfigurations)
             {
-                AddDepthOption
-                (
+                AddDepthOption(
                     tanks,
                     depthConfiguration.DepthValue,
                     depthConfiguration.DepthWeight,
                     possibleDepths,
-                    depthWeights
-                );
+                    depthWeights);
             }
 
             return SelectWeightedValue(possibleDepths, depthWeights);
         }
 
-        private void AddDepthOption
-        (
+        private void AddDepthOption(
             List<TankData> tanks,
             int depth,
             int weight,
             List<int> possibleDepths,
-            List<int> depthWeights
-        )
+            List<int> depthWeights)
         {
             if (tanks == null || tanks.Count == 0)
                 throw new ArgumentNullException(nameof(tanks));

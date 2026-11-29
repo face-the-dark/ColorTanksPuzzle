@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using _Game.Code.Spawners;
-using _Game.Code.Tanks;
+using _Game.Code.TankComponents;
 using VContainer;
 
 namespace _Game.Code.SplineModifiers
@@ -16,7 +16,7 @@ namespace _Game.Code.SplineModifiers
         [Inject]
         public LastCircleFinalizer(TankSpawner tankSpawner)
         {
-            _tankSpawner = tankSpawner;
+            _tankSpawner = tankSpawner ?? throw new ArgumentNullException(nameof(tankSpawner));
             
             _tankSpawner.TanksSpawned += OnTanksSpawned;
         }

@@ -2,8 +2,9 @@
 {
     public enum Bonus
     {
+        None,
         Expansion,
-        FreezeSpline,
+        SwitchTanks,
         Sacrifice,
         ColorRocket
     }

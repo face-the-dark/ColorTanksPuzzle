@@ -6,7 +6,7 @@ using _Game.Code.Destroyers;
 using _Game.Code.Pixels;
 using _Game.Code.Players;
 using _Game.Code.Spawners;
-using _Game.Code.Tanks;
+using _Game.Code.TankComponents;
 using UnityEngine;
 using VContainer;
 
@@ -64,7 +64,7 @@ namespace _Game.Code.Bonuses
             if (_isActivated)
             {
                 Color tankColor = tank.Color;
-                int tankHp = tank.Hp;
+                int tankHp = tank.HealthValue;
 
                 if (_pixelDestroyer.TryGetPixelsByColor(tankColor, out List<Pixel> pixels))
                 {

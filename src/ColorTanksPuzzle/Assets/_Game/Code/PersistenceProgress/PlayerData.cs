@@ -8,14 +8,18 @@ namespace _Game.Code.PersistenceProgress
     [Serializable]
     public class PlayerData
     {
+        public int Money;
+        public List<BonusCount> BonusesCounts;
+        public List<PassedLevel> PassedLevels;
+        
         public PlayerData()
         {
             Money = 0;
 
             BonusesCounts = new List<BonusCount>
             {
-                new(Bonus.Expansion, 0),
-                new(Bonus.FreezeSpline, 0),
+                new(Bonus.SwitchTanks, 0),
+                new(Bonus.SwitchTanks, 0),
                 new(Bonus.Sacrifice, 0),
                 new(Bonus.ColorRocket, 0)
             };
@@ -29,10 +33,6 @@ namespace _Game.Code.PersistenceProgress
             BonusesCounts = bonusesCounts;
             PassedLevels = passedLevels;
         }
-
-        public int Money;
-        public List<BonusCount> BonusesCounts;
-        public List<PassedLevel> PassedLevels;
 
         public PlayerData Clone()
         {

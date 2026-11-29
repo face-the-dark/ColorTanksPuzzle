@@ -7,6 +7,8 @@ namespace _Game.Code.Cameras
 {
     public class CameraMover
     {
+        private const float ZoomDuration = 1f;
+        
         private readonly Camera _camera;
         private readonly Vector3 _tanksPoint;
         private readonly Vector3 _artPoint;
@@ -25,13 +27,13 @@ namespace _Game.Code.Cameras
             _startingPoint = camera.transform.position;
         }
 
-        public void ZoomToStart() => 
-            _camera.transform.DOMove(_startingPoint, 1f);
+        public void ZoomToStart() => ZoomTo(_startingPoint);
 
-        public void ZoomToTanks() => 
-            _camera.transform.DOMove(_tanksPoint, 1f);
+        public void ZoomToTanks() => ZoomTo(_tanksPoint);
 
-        public void ZoomToArt() => 
-            _camera.transform.DOMove(_artPoint, 1f);
+        public void ZoomToArt() => ZoomTo(_artPoint);
+
+        private void ZoomTo(Vector3 target) => 
+            _camera.transform.DOMove(target, ZoomDuration);
     }
 }

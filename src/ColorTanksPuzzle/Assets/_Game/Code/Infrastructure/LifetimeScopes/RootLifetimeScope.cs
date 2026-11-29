@@ -1,7 +1,7 @@
-﻿using _Game.Code.Infrastructure.Assets;
-using _Game.Code.Infrastructure.SceneManagment;
+﻿using _Game.Code.ConfigurationProvider;
+using _Game.Code.Infrastructure.Assets;
+using _Game.Code.Infrastructure.SceneManagement;
 using _Game.Code.PersistenceProgress;
-using _Game.Code.Providers;
 using VContainer;
 using VContainer.Unity;
 
@@ -11,12 +11,14 @@ namespace _Game.Code.Infrastructure.LifetimeScopes
     {
         protected override void Configure(IContainerBuilder builder)
         {
-            builder.Register<AssetLoadService>(Lifetime.Singleton);
+            builder.Register<IAssetLoadService, ResourcesAssetLoadService>(Lifetime.Singleton);
+            
             builder.Register<DifficultyConfigurationProvider>(Lifetime.Singleton);
             builder.Register<LevelConfigurationProvider>(Lifetime.Singleton);
-            builder.Register<SceneLoader>(Lifetime.Singleton);
-            builder.Register<ISaveLoadService, PrefsSaveLoadService>(Lifetime.Singleton);
-            builder.Register<PlayerDataService>(Lifetime.Singleton);
+            
+            builder.Register<ISceneLoader, SceneLoader>(Lifetime.Singleton);
+            builder.Register<IPlayerRepository, PrefsPlayerRepository>(Lifetime.Singleton);
+            builder.Register<IPlayerDataService, PlayerDataService>(Lifetime.Singleton);
         }
     }
 }

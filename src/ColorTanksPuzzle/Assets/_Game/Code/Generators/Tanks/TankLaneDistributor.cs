@@ -1,22 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
 using _Game.Code.Generators.Data;
-using _Game.Code.Spawners;
+using _Game.Code.Spawners.Lines;
 using VContainer;
 
 namespace _Game.Code.Generators.Tanks
 {
     public class TankLaneDistributor
     {
-        private readonly int _laneCount;
+        private readonly int _linesCount;
 
         [Inject]
-        public TankLaneDistributor(SpawningLanesContainer spawningLanesContainer)
+        public TankLaneDistributor(SpawnLines spawnLines)
         {
-            if (spawningLanesContainer.LanesCount <= 0)
-                throw new ArgumentOutOfRangeException(nameof(spawningLanesContainer.LanesCount));
+            if (spawnLines.LinesCount <= 0)
+                throw new ArgumentOutOfRangeException(nameof(spawnLines.LinesCount));
 
-            _laneCount = spawningLanesContainer.LanesCount;
+            _linesCount = spawnLines.LinesCount;
         }
 
         public void Distribute(List<TankData> tanks)
@@ -26,8 +26,8 @@ namespace _Game.Code.Generators.Tanks
 
             for (int i = 0; i < tanks.Count; i++)
             {
-                int laneIndex = i % _laneCount;
-                tanks[i].LaneIndex = laneIndex;
+                int lineIndex = i % _linesCount;
+                tanks[i].LineIndex = lineIndex;
             }
         }
     }

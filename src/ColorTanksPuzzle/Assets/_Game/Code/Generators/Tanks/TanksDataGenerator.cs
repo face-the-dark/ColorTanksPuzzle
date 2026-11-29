@@ -2,44 +2,31 @@
 using System.Collections.Generic;
 using System.Linq;
 using _Game.Code.Generators.Data;
-using _Game.Code.Spawners;
 using UnityEngine;
 using VContainer;
 
 namespace _Game.Code.Generators.Tanks
 {
-    public class TanksDataGenerator : IDisposable
+    public class TanksDataGenerator
     {
-        private readonly PixelArtSpawner _pixelArtSpawner;
         private readonly TankHpGenerator _hpGenerator;
         private readonly TankOrderGenerator _orderGenerator;
         private readonly TankLaneDistributor _laneDistributor;
 
-        public event Action<List<TankData>> DataGenerated;
-
         [Inject]
-        public TanksDataGenerator
-        (
-            PixelArtSpawner pixelArtSpawner,
+        public TanksDataGenerator(
             TankHpGenerator hpGenerator,
             TankOrderGenerator orderGenerator,
-            TankLaneDistributor laneDistributor
-        )
+            TankLaneDistributor laneDistributor)
         {
-            _pixelArtSpawner = pixelArtSpawner;
-            _hpGenerator = hpGenerator;
-            _orderGenerator = orderGenerator;
-            _laneDistributor = laneDistributor;
-
-            _pixelArtSpawner.PixelsDataGenerated += GenerateTanksData;
+            _hpGenerator = hpGenerator ?? throw new ArgumentNullException(nameof(hpGenerator));
+            _orderGenerator = orderGenerator ?? throw new ArgumentNullException(nameof(orderGenerator));
+            _laneDistributor = laneDistributor ?? throw new ArgumentNullException(nameof(laneDistributor));
         }
 
-        public void Dispose() =>
-            _pixelArtSpawner.PixelsDataGenerated -= GenerateTanksData;
-
-        private void GenerateTanksData(List<PixelData> pixelsData)
+        public List<TankData> Generate(List<PixelData> pixelsData)
         {
-            List<TankData> tanks = new();
+            List<TankData> tanksData = new();
 
             List<KeyValuePair<Color, List<PixelData>>> orderedPixelsDataByColor = OrderPixelsDataByColor(pixelsData);
 
@@ -47,17 +34,17 @@ namespace _Game.Code.Generators.Tanks
             {
                 Color color = pixelsDataByColor.Key;
                 List<PixelData> dataByColor = pixelsDataByColor.Value;
-                
+
                 List<PixelData> orderedPixelsDataByDepth = OrderPixelsDataByDepth(dataByColor);
 
-                GenerateTanksDataForColor(color, orderedPixelsDataByDepth, tanks);
+                GenerateTanksDataForColor(color, orderedPixelsDataByDepth, tanksData);
             }
 
-            tanks = _orderGenerator.OrderByDepth(tanks);
-            
-            _laneDistributor.Distribute(tanks);
+            tanksData = _orderGenerator.OrderByDepth(tanksData);
 
-            DataGenerated?.Invoke(tanks);
+            _laneDistributor.Distribute(tanksData);
+
+            return tanksData;
         }
 
         private List<KeyValuePair<Color, List<PixelData>>> OrderPixelsDataByColor(List<PixelData> pixelsData)
