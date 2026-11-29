@@ -56,21 +56,6 @@ namespace _Game.Code.TankComponents
             _speed *= _speedModifier;
         }
 
-        public void ZeroingSpeed()
-        {
-            if (_speed != 0f)
-            {
-                _currentSpeed = _speed;
-                _speed = 0f;
-            }
-        }
-
-        public void UnZeroingSpeed()
-        {
-            if (_speed == 0f)
-                _speed = _currentSpeed;
-        }
-
         private IEnumerator Move()
         {
             while (_passedDistance < _spline.Length)

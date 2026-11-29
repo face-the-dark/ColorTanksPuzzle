@@ -1,6 +1,7 @@
 ﻿using _Game.Code.Bonuses;
 using _Game.Code.Cameras;
 using _Game.Code.Coins;
+using _Game.Code.ColorRocketComponents;
 using _Game.Code.ConfigurationProvider;
 using _Game.Code.Configurations;
 using _Game.Code.Destroyers;
@@ -35,6 +36,7 @@ namespace _Game.Code.Infrastructure.LifetimeScopes
         [SerializeField] private WaitingAreaCellsSpawnBoundaries _waitingAreaCellsSpawnBoundaries;
         [SerializeField] private SpawnLines _spawnLines;
         [SerializeField] private ZoomPoints _zoomPoints;
+        [SerializeField] private RocketPoints _rocketPoints;
         [SerializeField] private Transform _pixelArtContainer;
 
         [Header("UI")]
@@ -106,6 +108,7 @@ namespace _Game.Code.Infrastructure.LifetimeScopes
             builder.RegisterComponent(_waitingAreaCellsSpawnBoundaries);
             builder.RegisterComponent(_spawnLines);
             builder.RegisterComponent(_zoomPoints);
+            builder.RegisterComponent(_rocketPoints);
         }
 
         private void RegisterSceneUIComponents(IContainerBuilder builder)
