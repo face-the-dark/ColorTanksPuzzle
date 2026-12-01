@@ -3,7 +3,7 @@ using _Game.Code.TankComponents;
 using DG.Tweening;
 using UnityEngine;
 
-namespace _Game.Code.WaitingAreaComponents
+namespace _Game.Code.WaitingAreas
 {
     public class WaitingAreaCell : MonoBehaviour
     {

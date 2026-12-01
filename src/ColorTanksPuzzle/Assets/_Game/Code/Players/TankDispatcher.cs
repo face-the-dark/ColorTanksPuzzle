@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using _Game.Code.ConfigurationProvider;
 using _Game.Code.Spawners.Lines;
 using _Game.Code.TankComponents;
-using _Game.Code.WaitingAreaComponents;
+using _Game.Code.WaitingAreas;
 using VContainer;
 
 namespace _Game.Code.Players

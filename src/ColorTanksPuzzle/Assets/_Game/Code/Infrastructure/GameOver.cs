@@ -4,7 +4,7 @@ using _Game.Code.Configurations.Difficulty;
 using _Game.Code.Configurations.Levels;
 using _Game.Code.Destroyers;
 using _Game.Code.PersistenceProgress;
-using _Game.Code.WaitingAreaComponents;
+using _Game.Code.WaitingAreas;
 using VContainer;
 
 namespace _Game.Code.Infrastructure

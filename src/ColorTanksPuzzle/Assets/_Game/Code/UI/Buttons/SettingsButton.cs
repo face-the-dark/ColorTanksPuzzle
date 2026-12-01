@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Game.Code.UI.Window
+namespace _Game.Code.UI.Buttons
 {
     [RequireComponent(typeof(Button))]
     public class SettingsButton : MonoBehaviour

@@ -4,7 +4,7 @@ using _Game.Code.Spawners;
 using _Game.Code.TankComponents;
 using VContainer;
 
-namespace _Game.Code.WaitingAreaComponents
+namespace _Game.Code.WaitingAreas
 {
     public class WaitingArea : IDisposable
     {

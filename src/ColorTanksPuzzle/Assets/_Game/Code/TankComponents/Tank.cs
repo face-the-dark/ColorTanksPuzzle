@@ -29,6 +29,7 @@ namespace _Game.Code.TankComponents
         public event Action Shot;
         public event Action<int> HealthValueChanged;
         public event Action HealthValueEnded;
+        public event Action MovingStarting;
         public event Action<Tank> MovingStopped;
         public event Action<Tank> CirclePassed;
         public event Action<Tank> Died;
@@ -62,6 +63,8 @@ namespace _Game.Code.TankComponents
 
         private void StartMove()
         {
+            MovingStarting?.Invoke();
+            
             _tankShooter.Shot += OnShot;
             _tankHealth.ValueChanged += OnHealthValueChanged;
             _tankHealth.ValueEnded += OnHealthValueEnded;

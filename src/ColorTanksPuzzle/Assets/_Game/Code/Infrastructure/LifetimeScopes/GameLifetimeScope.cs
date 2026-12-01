@@ -1,13 +1,15 @@
 ﻿using _Game.Code.Bonuses;
 using _Game.Code.Cameras;
 using _Game.Code.Coins;
-using _Game.Code.ColorRocketComponents;
+using _Game.Code.ColorRockets;
 using _Game.Code.ConfigurationProvider;
 using _Game.Code.Configurations;
 using _Game.Code.Destroyers;
 using _Game.Code.Generators.Pixels;
 using _Game.Code.Generators.Tanks;
 using _Game.Code.Players;
+using _Game.Code.Service;
+using _Game.Code.Service.Vfx;
 using _Game.Code.Spawners;
 using _Game.Code.Spawners.Lines;
 using _Game.Code.Spawners.Lines.DOTweenImplementation;
@@ -16,11 +18,12 @@ using _Game.Code.TankComponents;
 using _Game.Code.TankComponents.DOTween;
 using _Game.Code.UI;
 using _Game.Code.UI.BonusButtons;
+using _Game.Code.UI.Buttons;
 using _Game.Code.UI.View;
 using _Game.Code.UI.Window;
 using _Game.Code.UI.Window.GameOverScreens;
 using _Game.Code.Utilities;
-using _Game.Code.WaitingAreaComponents;
+using _Game.Code.WaitingAreas;
 using SplineMesh;
 using UnityEngine;
 using VContainer;
@@ -138,6 +141,8 @@ namespace _Game.Code.Infrastructure.LifetimeScopes
         private void RegisterInfrastructure(IContainerBuilder builder)
         {
             builder.Register<IGameFactory, GameFactory>(Lifetime.Singleton);
+            builder.Register<IVfxFactory, VfxFactory>(Lifetime.Singleton);
+            builder.Register<VfxService>(Lifetime.Singleton);
         }
 
         private void RegisterConfigurationProviders(IContainerBuilder builder)

@@ -12,5 +12,6 @@
         public const string ColorRocketPrefabPath = "Prefabs/ColorRocket";
         public const string WaitingAreaCellPrefabPath = "Prefabs/WaitingAreaCell";
         public const string CoinPrefabPath = "Prefabs/Coin";
+        public const string VfxSmoke = "Prefabs/Vfx/Smoke";
     }
 }

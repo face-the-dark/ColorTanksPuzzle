@@ -455,6 +455,7 @@ GameObject:
   - component: {fileID: 8951658886726705312}
   - component: {fileID: 3782598696676681326}
   - component: {fileID: 6816027963292986665}
+  - component: {fileID: 5588006697947451639}
   m_Layer: 8
   m_Name: Tank
   m_TagString: Untagged
@@ -478,6 +479,8 @@ Transform:
   - {fileID: 487482993200932381}
   - {fileID: 3446353088613785109}
   - {fileID: 7228328712677657592}
+  - {fileID: 7015926273120132505}
+  - {fileID: 6161205759792929303}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &6541911760401163405
@@ -602,11 +605,6 @@ MonoBehaviour:
   _pixelLayer:
     serializedVersion: 2
     m_Bits: 64
-  _ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 384
-  _bulletPrefab: {fileID: 648858509853279321, guid: c5bd1a1e96b49464cbae5705094096a4, type: 3}
-  _fireRate: 30
 --- !u!114 &8951658886726705312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -644,6 +642,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 772ce3c14957402dbb381f1d869d4d83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Game.Code.TankComponents.TankDeath
+--- !u!114 &5588006697947451639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3884587981952729076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf58e49f1b44857b93dc6239649e653, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Game.Code.Service.TankVfxPresenter
+  _tank: {fileID: 3446851137628028536}
+  _smokeVfxPrefab: {fileID: 7842481665037228323, guid: e509867be4f82f246a95eca1ee5a2d61, type: 3}
+  _spawnPoints:
+  - {fileID: 7015926273120132505}
+  - {fileID: 6161205759792929303}
+  _parent: {fileID: 487482993200932381}
 --- !u!1 &4059252456867480845
 GameObject:
   m_ObjectHideFlags: 0
@@ -812,6 +828,68 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &6161205759792891447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6161205759792929303}
+  m_Layer: 0
+  m_Name: CFXR Smoke Source 3D (1)
+  m_TagString: FxTemporaire
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6161205759792929303
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6161205759792891447}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.9848078, y: 0, z: 0, w: 0.17364825}
+  m_LocalPosition: {x: 1, y: 0, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2961718925980060974}
+  m_LocalEulerAnglesHint: {x: -160, y: 0, z: 0}
+--- !u!1 &7015926273119633849
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7015926273120132505}
+  m_Layer: 0
+  m_Name: CFXR Smoke Source 3D
+  m_TagString: FxTemporaire
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7015926273120132505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7015926273119633849}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.9848078, y: 0, z: 0, w: 0.17364825}
+  m_LocalPosition: {x: -1, y: 0, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2961718925980060974}
+  m_LocalEulerAnglesHint: {x: -160, y: 0, z: 0}
 --- !u!1 &8239853687920278125
 GameObject:
   m_ObjectHideFlags: 0

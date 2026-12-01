@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace _Game.Code.WaitingAreaComponents
+namespace _Game.Code.WaitingAreas
 {
     [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(WaitingAreaCell))]

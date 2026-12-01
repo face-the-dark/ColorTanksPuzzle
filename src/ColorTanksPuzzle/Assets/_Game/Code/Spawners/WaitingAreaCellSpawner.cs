@@ -4,7 +4,7 @@ using _Game.Code.ConfigurationProvider;
 using _Game.Code.Configurations;
 using _Game.Code.Configurations.Difficulty;
 using _Game.Code.Infrastructure.Assets;
-using _Game.Code.WaitingAreaComponents;
+using _Game.Code.WaitingAreas;
 using UnityEngine;
 using VContainer;
 using Object = UnityEngine.Object;

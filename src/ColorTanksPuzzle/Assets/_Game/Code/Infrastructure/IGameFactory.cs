@@ -1,6 +1,6 @@
 ﻿using _Game.Code.Bullets;
 using _Game.Code.Coins;
-using _Game.Code.ColorRocketComponents;
+using _Game.Code.ColorRockets;
 using _Game.Code.Pixels;
 using _Game.Code.TankComponents;
 using UnityEngine;
