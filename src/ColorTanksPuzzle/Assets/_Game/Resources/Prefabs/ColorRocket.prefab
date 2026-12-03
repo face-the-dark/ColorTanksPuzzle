@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8176457360844858261}
   - component: {fileID: 8488091616462234011}
+  - component: {fileID: 2898577686558532456}
   m_Layer: 0
   m_Name: ColorRocket
   m_TagString: Untagged
@@ -51,6 +52,20 @@ MonoBehaviour:
   _flightDurationSeconds: 2
   _flightEase: 5
   _secondsPerFullRoll: 1.2
+--- !u!114 &2898577686558532456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512931937456460720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e24bcb3c31f34f35a71655861aa8ef58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Game.Code.ColorRockets.RocketVfxPresenter
+  _colorRocket: {fileID: 8488091616462234011}
+  _explosionVfxPrefab: {fileID: -6788828260776792462, guid: 2e1e9506f5904a64b81744324fb7cd50, type: 3}
 --- !u!1 &7707180444258853227
 GameObject:
   m_ObjectHideFlags: 0

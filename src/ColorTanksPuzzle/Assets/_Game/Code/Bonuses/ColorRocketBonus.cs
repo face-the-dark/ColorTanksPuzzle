@@ -63,7 +63,7 @@ namespace _Game.Code.Bonuses
 
                 ColorRocket colorRocket = _gameFactory.CreateColorRocket();
 
-                colorRocket.RocketArrived += Explode;
+                colorRocket.Arrived += Explode;
 
                 colorRocket.Initialize(pixel.Color);
             }
@@ -71,7 +71,7 @@ namespace _Game.Code.Bonuses
 
         private void Explode(ColorRocket colorRocket)
         {
-            colorRocket.RocketArrived -= Explode;
+            colorRocket.Arrived -= Explode;
 
             Color rocketColor = colorRocket.Color;
 

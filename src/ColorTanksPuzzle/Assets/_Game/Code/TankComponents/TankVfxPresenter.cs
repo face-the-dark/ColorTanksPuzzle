@@ -48,7 +48,7 @@ namespace _Game.Code.TankComponents
         {
             foreach (Vfx vfx in _playingVfx)
             {
-                _vfxService.Stop(_smokeVfxPrefab, vfx);
+                _vfxService.Release(_smokeVfxPrefab, vfx);
             }
 
             _playingVfx.Clear();

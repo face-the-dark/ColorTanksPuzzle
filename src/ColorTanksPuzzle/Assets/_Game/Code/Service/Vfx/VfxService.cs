@@ -34,7 +34,7 @@ namespace _Game.Code.Service.Vfx
             return poolVfx;
         }
 
-        public void Stop(Vfx prefab, Vfx instance)
+        public void Release(Vfx prefab, Vfx instance)
         {
             if (_pools.TryGetValue(prefab, out ObjectPool<Vfx> pool))
                 pool.Release(instance);

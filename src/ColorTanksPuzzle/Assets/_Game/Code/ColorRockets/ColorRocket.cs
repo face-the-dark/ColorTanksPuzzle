@@ -26,7 +26,7 @@ namespace _Game.Code.ColorRockets
         private Color _color;
         private RocketPoints _rocketPoints;
 
-        public event Action<ColorRocket> RocketArrived;
+        public event Action<ColorRocket> Arrived;
 
         public Color Color => _color;
 
@@ -131,7 +131,7 @@ namespace _Game.Code.ColorRockets
 
         private void OnRocketArrived()
         {
-            RocketArrived?.Invoke(this);
+            Arrived?.Invoke(this);
         }
 
         private void OnDestroy() => KillTweens();
