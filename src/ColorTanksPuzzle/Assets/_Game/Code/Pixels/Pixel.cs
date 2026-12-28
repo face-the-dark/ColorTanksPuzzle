@@ -17,6 +17,8 @@ namespace _Game.Code.Pixels
         private Color _color;
         private Bullet _destructionBullet;
 
+        public event Action Died;
+        
         public Color Color => _color;
         public Bullet DestructionBullet => _destructionBullet;
 
@@ -45,6 +47,8 @@ namespace _Game.Code.Pixels
 
         public void Die()
         {
+            Died?.Invoke();
+            
             _coinSpawner.Spawn(transform.position);
 
             _animator.Die();
