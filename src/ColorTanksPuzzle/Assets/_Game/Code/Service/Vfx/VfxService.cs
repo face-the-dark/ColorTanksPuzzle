@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 using VContainer;
-using VContainer.Unity;
 using Object = UnityEngine.Object;
 
 namespace _Game.Code.Service.Vfx
@@ -48,26 +47,6 @@ namespace _Game.Code.Service.Vfx
                 actionOnRelease: v => v.Disable(),
                 actionOnDestroy: v => Object.Destroy(v.gameObject)
             );
-        }
-    }
-
-    public interface IVfxFactory
-    {
-        Vfx Create(Vfx vfx);
-    }
-
-    public class VfxFactory : IVfxFactory
-    {
-        private readonly IObjectResolver _container;
-
-        public VfxFactory(IObjectResolver container)
-        {
-            _container = container ?? throw new ArgumentNullException(nameof(container));
-        }
-
-        public Vfx Create(Vfx prefab)
-        {
-            return _container.Instantiate(prefab);
         }
     }
 }
