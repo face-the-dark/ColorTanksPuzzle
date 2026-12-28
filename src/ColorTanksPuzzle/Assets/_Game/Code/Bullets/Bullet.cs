@@ -20,6 +20,9 @@ namespace _Game.Code.Bullets
         private Coroutine _flyCoroutine;
         private bool _isFlying;
 
+        public event Action FlyStarting;
+        public event Action FlyEnded;
+
         [Inject]
         public void Construct(PixelDestroyer pixelDestroyer) =>
             _pixelDestroyer = pixelDestroyer ?? throw new ArgumentNullException(nameof(pixelDestroyer));
@@ -44,6 +47,8 @@ namespace _Game.Code.Bullets
 
         public void StartFly(Vector3 targetPosition, Color color)
         {
+            FlyStarting?.Invoke();
+            
             this.StopCurrentCoroutine(ref _flyCoroutine);
             _flyCoroutine = StartCoroutine(Fly(targetPosition));
             
@@ -69,7 +74,11 @@ namespace _Game.Code.Bullets
             }
         }
 
-        private void Die() =>
+        private void Die()
+        {
+            FlyEnded?.Invoke();
+            
             Destroy(gameObject);
+        }
     }
 }
